@@ -49,7 +49,7 @@ export default function OraclePartnership() {
     return (
       <div
         key={item.id}
-        className="relative group w-full bg-[#0C1828]/85 backdrop-blur-md border border-[#00D9D0]/30 hover:border-[#00D9D0]/70 rounded-2xl p-5 sm:p-6 transition-all duration-300 shadow-[0_4px_25px_rgba(0,0,0,0.45)] hover:shadow-[0_0_25px_rgba(0,217,208,0.2)] overflow-hidden"
+        className="relative group w-full bg-[#0C1828]/85 backdrop-blur-md border border-[#00D9D0]/30 hover:border-[#00D9D0]/70 rounded-2xl p-4 sm:p-5 transition-all duration-300 shadow-[0_4px_25px_rgba(0,0,0,0.45)] hover:shadow-[0_0_25px_rgba(0,217,208,0.2)] overflow-hidden"
       >
         {/* Angled corner accent matching enterprise reference */}
         <div
@@ -78,7 +78,7 @@ export default function OraclePartnership() {
         </div>
 
         {/* Content Container */}
-        <div className="relative z-10 flex flex-col justify-center min-h-[105px] max-w-[72%] sm:max-w-[65%]">
+        <div className="relative z-10 flex flex-col justify-center min-h-[88px] max-w-[72%] sm:max-w-[65%]">
           <div className="flex items-start gap-3.5">
             {/* Cyan circular outlined icon container */}
             <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-[#00D9D0] bg-[#00D9D0]/10 flex items-center justify-center text-[#00D9D0] shadow-[0_0_14px_rgba(0,217,208,0.25)] flex-shrink-0 mt-0.5 group-hover:scale-105 transition-transform duration-200">
@@ -102,7 +102,7 @@ export default function OraclePartnership() {
   return (
     <section
       id="partners"
-      className="bg-[#0F1A2E] text-white py-16 sm:py-20 lg:py-24 border-b border-[#243552] relative overflow-hidden"
+      className="bg-[#0F1A2E] text-white py-8 sm:py-10 lg:py-12 border-b border-[#243552] relative overflow-hidden"
     >
       {/* 1. Subtle Background Decorations */}
       {/* Central radial glow behind the Oracle center */}
@@ -179,9 +179,9 @@ export default function OraclePartnership() {
       {/* 2. Main Content Container */}
       <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10">
         {/* Top Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 lg:mb-20">
+        <div className="text-center max-w-3xl mx-auto mb-5 sm:mb-7 lg:mb-8">
           {/* Eyebrow with horizontal cyan lines and dots */}
-          <div className="inline-flex items-center justify-center gap-3 mb-3">
+          <div className="inline-flex items-center justify-center gap-3 mb-2">
             <div className="w-10 sm:w-16 h-[1px] bg-gradient-to-r from-transparent to-[#00D9D0]" />
             <div className="w-1.5 h-1.5 rounded-full bg-[#00D9D0] shadow-[0_0_6px_#00D9D0]" />
             <span className="text-[11.5px] sm:text-[12.5px] font-bold tracking-[0.25em] text-[#00D9D0] uppercase select-none">
@@ -192,13 +192,13 @@ export default function OraclePartnership() {
           </div>
 
           {/* Main Heading */}
-          <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-extrabold leading-[1.18] tracking-tight mb-4">
+          <h2 className="text-[28px] sm:text-[34px] lg:text-[40px] font-extrabold leading-[1.18] tracking-tight mb-2.5">
             <span className="text-white block">Powering Banking Innovation</span>
             <span className="text-[#00D9D0] block">with Oracle <span className="text-[#FF6B35]">Technology</span></span>
           </h2>
 
           {/* Existing Oracle partnership description */}
-          <p className="text-[15px] sm:text-[16px] text-[#B7C1D0] leading-relaxed max-w-2xl mx-auto font-normal">
+          <p className="text-[14px] sm:text-[15px] text-[#B7C1D0] leading-relaxed max-w-2xl mx-auto font-normal">
             Syfinor delivers technology solutions and services around Oracle banking platforms, helping financial institutions implement, integrate, customize and support their core banking environments.
           </p>
         </div>
@@ -207,13 +207,13 @@ export default function OraclePartnership() {
         {/* Desktop View (lg and above): 4 Connected Panels around the Orbital Center */}
         <div className="hidden lg:grid lg:grid-cols-12 gap-6 xl:gap-8 items-center relative">
           {/* LEFT COLUMN: Top-Left (Oracle FLEXCUBE) and Bottom-Left (Integration) */}
-          <div className="lg:col-span-4 flex flex-col gap-10 xl:gap-14 relative z-10">
+          <div className="lg:col-span-4 flex flex-col gap-6 xl:gap-8 relative z-10">
             {renderCapabilityCard(capabilities.flexcube, 'left')}
             {renderCapabilityCard(capabilities.integration, 'left')}
           </div>
 
           {/* CENTER COLUMN: Central Oracle Technology Hub with Concentric Orbital System */}
-          <div className="lg:col-span-4 flex items-center justify-center relative min-h-[420px] xl:min-h-[460px]">
+          <div className="lg:col-span-4 flex items-center justify-center relative min-h-[360px] xl:min-h-[400px]">
             {/* Central Orbital Rings and Connector SVG */}
             <div className="relative w-[380px] h-[380px] xl:w-[420px] xl:h-[420px] flex items-center justify-center">
               {/* Outer connector lines SVG that bridges the panels to the orbital rings */}
@@ -298,7 +298,7 @@ export default function OraclePartnership() {
           </div>
 
           {/* RIGHT COLUMN: Top-Right (Implementation & Customization) and Bottom-Right (Managed Support) */}
-          <div className="lg:col-span-4 flex flex-col gap-10 xl:gap-14 relative z-10">
+          <div className="lg:col-span-4 flex flex-col gap-6 xl:gap-8 relative z-10">
             {renderCapabilityCard(capabilities.implementation, 'right')}
             {renderCapabilityCard(capabilities.support, 'right')}
           </div>
@@ -335,9 +335,9 @@ export default function OraclePartnership() {
         </div>
 
         {/* 4. Bottom CTA and Oracle Partner Area */}
-        <div className="mt-14 sm:mt-18 lg:mt-20 flex flex-col md:flex-row items-center justify-center gap-6 sm:gap-8 relative z-10">
+        <div className="mt-6 sm:mt-8 lg:mt-10 mx-auto flex w-full flex-col min-[900px]:flex-row items-center justify-center gap-5 sm:gap-6 relative z-10">
           {/* Left decorative line with cyan node */}
-          <div className="hidden lg:flex items-center gap-2">
+          <div className="hidden min-[900px]:flex items-center gap-2">
             <div className="w-20 xl:w-28 h-[1px] bg-gradient-to-r from-transparent to-[#00D9D0]/70" />
             <div className="w-2 h-2 rounded-full bg-[#00D9D0] shadow-[0_0_8px_#00D9D0]" />
           </div>
@@ -352,34 +352,43 @@ export default function OraclePartnership() {
           </a>
 
           {/* Vertical Divider */}
-          <div className="hidden md:block w-[1.5px] h-8 bg-[#00D9D0]/30" />
+          <div className="hidden min-[900px]:block w-[1.5px] h-8 bg-[#00D9D0]/30" />
 
           {/* Right Oracle Partner Brand Info directly on #1A2742 */}
-          <div className="flex items-center gap-3.5">
+          <div className="mx-auto flex items-center justify-center gap-3.5 flex-shrink-0">
+            {/* Oracle wordmark */}
             <img
               src={oracleLogo}
               alt="Oracle"
-              className="h-5 sm:h-6 w-auto select-none"
+              className="h-[18px] sm:h-5 w-auto flex-shrink-0 select-none"
             />
-            <div className="flex flex-col text-left">
-              <span className="text-[13px] sm:text-[14px] font-bold text-white leading-tight tracking-tight">
-                Oracle Partner
+            {/* Vertical separator */}
+            <div className="hidden min-[900px]:block w-[1.5px] h-8 bg-[#8E9DB4]/60 flex-shrink-0" />
+            {/* Partner label + description */}
+            <div className="flex flex-col min-[900px]:flex-row items-center justify-center gap-2.5 flex-shrink-0 text-center min-[900px]:text-left">
+              <span className="text-[13px] sm:text-[14px] font-bold text-white leading-tight tracking-tight whitespace-nowrap">
+                Partner
               </span>
-              <span className="text-[11px] sm:text-[11.5px] text-[#A5B1C3] leading-tight mt-0.5">
-                Delivering technology solutions powered by Oracle FLEXCUBE
-              </span>
+              <div className="flex flex-col text-center min-[900px]:text-left">
+                <span className="text-[11px] sm:text-[11.5px] text-[#A5B1C3] leading-snug">
+                  Delivering technology solutions
+                </span>
+                <span className="text-[11px] sm:text-[11.5px] text-[#A5B1C3] leading-snug">
+                  powered by Oracle FLEXCUBE
+                </span>
+              </div>
             </div>
           </div>
 
           {/* Right decorative line with cyan node */}
-          <div className="hidden lg:flex items-center gap-2">
+          <div className="hidden min-[900px]:flex items-center gap-2">
             <div className="w-2 h-2 rounded-full bg-[#00D9D0] shadow-[0_0_8px_#00D9D0]" />
             <div className="w-20 xl:w-28 h-[1px] bg-gradient-to-l from-transparent to-[#00D9D0]/70" />
           </div>
         </div>
 
         {/* 5. Bottom Capability Navigation Line */}
-        <div className="mt-8 sm:mt-10 flex items-center justify-center gap-3 sm:gap-4 text-[12px] sm:text-[13px] text-[#8E9DB4] font-medium tracking-wide">
+        <div className="mt-4 sm:mt-5 flex items-center justify-center gap-3 sm:gap-4 text-[12px] sm:text-[13px] text-[#8E9DB4] font-medium tracking-wide">
           <div className="w-10 sm:w-20 h-[1px] bg-gradient-to-r from-transparent to-[#00D9D0]/40" />
           <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 select-none">
             <span className="text-[#C3CCD9] hover:text-white transition-colors">Oracle FLEXCUBE</span>

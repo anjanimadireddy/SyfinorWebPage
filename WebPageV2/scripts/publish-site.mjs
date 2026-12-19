@@ -34,6 +34,17 @@ for (const f of fs.readdirSync(assets)) {
   console.log('optimised', f, Math.round(buf.length / 1024) + 'KB');
 }
 
+// Full-screen hero photos (public/hero, 3840px originals) -> 1920px wide, same names.
+const heroDir = path.join(dist, 'hero');
+if (fs.existsSync(heroDir)) {
+  for (const f of fs.readdirSync(heroDir).filter((f) => /\.jpe?g$/i.test(f))) {
+    const file = path.join(heroDir, f);
+    const buf = await sharp(file).resize({ width: 1920, withoutEnlargement: true }).jpeg({ quality: 74, mozjpeg: true }).toBuffer();
+    fs.writeFileSync(file, buf);
+    console.log('optimised hero/' + f, Math.round(buf.length / 1024) + 'KB');
+  }
+}
+
 // Public-folder copies that nothing references.
 for (const f of ['MaheshVemani.png', 'VenkataAnjaniPhoto.jpg', 'syfinor-logo.png', 'syfinor-logo-white.png']) {
   fs.rmSync(path.join(dist, f), { force: true });

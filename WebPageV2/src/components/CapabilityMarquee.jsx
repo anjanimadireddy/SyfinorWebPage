@@ -1,5 +1,5 @@
-﻿import React, { useRef, useEffect } from 'react';
-import { Sparkles, Shield, Globe } from 'lucide-react';
+import React, { useEffect, useRef } from 'react';
+import { Sparkles, Shield, Globe, Monitor } from 'lucide-react';
 
 export default function CapabilityMarquee() {
   // Base capability items
@@ -7,7 +7,7 @@ export default function CapabilityMarquee() {
     { text: 'SWIFT MT/MX · ISO 20022 Compliance', icon: Shield },
     { text: 'Oracle FLEXCUBE Implementation Specialists', icon: Sparkles },
     { text: 'Delivered across Africa · Asia · Latin America', icon: Globe },
-    { text: 'SyWatch — On-Prem Banking Monitoring', icon: Shield },
+    { text: 'SyWatch — On-Prem Banking Monitoring', icon: Monitor },
   ];
 
   // Tripled sequence in each group guarantees ample continuous width across all displays
@@ -39,6 +39,17 @@ export default function CapabilityMarquee() {
     }
 
     window.addEventListener('resize', updateGroupWidth);
+
+    // The hero's reference ticker is intentionally stationary when a visitor
+    // asks the OS to reduce motion. Keep the current repeat visible without
+    // running the continuous animation loop.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (trackRef.current) trackRef.current.style.transform = 'translate3d(0, 0, 0)';
+      return () => {
+        if (ro) ro.disconnect();
+        window.removeEventListener('resize', updateGroupWidth);
+      };
+    }
 
     // Continuous smooth animation loop
     const pixelsPerSecond = 42; // Smooth constant speed

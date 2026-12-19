@@ -176,7 +176,7 @@ export default function WhereWeOperate() {
   return (
     <section
       id="global-reach"
-      className="bg-white py-16 sm:py-20 lg:py-24 border-b border-slate-100 relative overflow-hidden"
+      className="bg-white py-10 sm:py-12 lg:py-14 border-b border-slate-100 relative overflow-hidden"
     >
       {/* 1. Subtle Outer Edge Decorations */}
       {/* Top-Right corner delicate cyan wave lines and particles */}
@@ -226,9 +226,9 @@ export default function WhereWeOperate() {
       {/* Main Container */}
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10">
         {/* Section Header: Left-Aligned */}
-        <div className="max-w-3xl mb-10 sm:mb-12 lg:mb-14">
+        <div className="max-w-3xl mb-5 sm:mb-6 lg:mb-7">
           {/* Eyebrow */}
-          <div className="flex items-center gap-3 mb-3">
+          <div className="flex items-center gap-3 mb-2">
             <div className="w-10 sm:w-12 h-[2px] bg-[#00D9D0]" />
             <span className="text-[12px] font-bold tracking-[0.25em] text-[#00D9D0] uppercase select-none">
               GLOBAL REACH
@@ -236,13 +236,13 @@ export default function WhereWeOperate() {
           </div>
 
           {/* Heading */}
-          <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight leading-tight mb-3">
+          <h2 className="text-[28px] sm:text-[34px] lg:text-[40px] font-extrabold tracking-tight leading-tight mb-2">
             <span className="text-[#1A2742]">Where We </span>
             <span className="text-[#00D9D0]">Operate</span>
           </h2>
 
-          {/* Description (Preserved exactly) */}
-          <p className="text-[15px] sm:text-[16px] text-[#4A5568] leading-relaxed font-normal">
+          {/* Description */}
+          <p className="text-[14px] sm:text-[15px] text-[#4A5568] leading-relaxed font-normal">
             Syfinor's team brings hands-on delivery experience across three continents, serving banks and financial institutions in diverse regulatory environments.
           </p>
         </div>
@@ -254,7 +254,7 @@ export default function WhereWeOperate() {
           {/* ========================================================================= */}
           <div className="lg:col-span-7 flex flex-col">
             <div
-              className="w-full flex-1 rounded-[22px] border border-[#00D9D0]/35 flex flex-col justify-between overflow-hidden relative shadow-[0_12px_36px_rgba(15,26,46,0.22)]"
+              className="w-full flex-1 min-h-[280px] sm:min-h-[340px] rounded-[22px] border border-[#00D9D0]/35 flex flex-col justify-between overflow-hidden relative shadow-[0_12px_36px_rgba(15,26,46,0.22)]"
               style={{
                 backgroundColor: '#0C1828',
               }}

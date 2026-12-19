@@ -1,237 +1,170 @@
-﻿import React, { useState, useEffect } from 'react';
-import { Calendar, Globe, Headphones } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { CalendarDays, Globe2, Headphones } from 'lucide-react';
 import CapabilityMarquee from './CapabilityMarquee.jsx';
-import bgOrbital from '../assets/images/fintech_orbital_bg_1789974515600.jpg';
-import bgWaves from '../assets/images/fintech_light_waves_1789974484503.jpg';
-import bgNetwork from '../assets/images/fintech_network_bg_1789974532922.jpg';
 
-export default function Hero() {
-  const backgroundImages = [
-    { id: 'orbital', src: bgOrbital, alt: 'Orbital Tech Background' },
-    { id: 'waves', src: bgWaves, alt: 'Flowing Wave Streams Background' },
-    { id: 'network', src: bgNetwork, alt: 'Financial Network Mesh Background' },
-  ];
-  const [currentBgIndex, setCurrentBgIndex] = useState(0);
+const CHAPTERS = [
+  { lines: [<>Powering Smarter</>, <><span className="hero-teal">Financial</span> <span className="hero-orange">Decisions</span></>], subtitle: 'Syfinor delivers cutting-edge banking technology and consulting services — empowering institutions to navigate complexity with confidence, speed, and precision.' },
+  { lines: [<>See every system.</>, <><span className="hero-teal">Fix</span> <span className="hero-teal">it</span> <span className="hero-orange">first.</span></>], subtitle: 'SyWatch monitors your on-prem banking infrastructure around the clock, so your team knows about a problem before your customers do.' },
+  { lines: [<>Plan to go-live,</>, <><span className="hero-teal">we've done it</span> <span className="hero-orange">before.</span></>], subtitle: 'Banking technology implementation handled by specialists with 15+ years of experience, from first plan to final go-live.' },
+  { lines: [<>Delivered across</>, <><span className="hero-teal">Africa</span> · <span className="hero-teal">Asia</span> · <span className="hero-orange">Latin America</span></>], subtitle: '15+ years of banking technology experience across 3+ continents, with 24/7 operational support.' },
+];
+const PHOTOS = ['build', 'monitor', 'comply', 'reach'];
+const CHAPTER_MS = 4200;
+
+function Stat({ icon: Icon, value, number, suffix, label, orange = false }) {
+  return <div className="hero-stat"><span className={`hero-stat-icon${orange ? ' orange' : ''}`}><Icon size={21} /></span><span><b data-n={number} data-s={suffix}>{value}</b><small>{label}</small></span></div>;
+}
+
+function ChapterCopy({ chapter, className = '' }) {
+  const item = CHAPTERS[chapter];
+  const Heading = chapter === 0 ? 'h1' : 'h2';
+  return <div className={`hero-copy-layer ${className}`}>
+    <Heading className={chapter === 3 ? 'hero-small' : ''}>
+      {item.lines.map((line, i) => <span className="hero-line" style={{ '--i': i }} key={`${chapter}-${i}`}><span>{line}</span></span>)}
+    </Heading>
+    <p>{item.subtitle}</p>
+  </div>;
+}
+
+export default function Hero({ ready = false }) {
+  const rootRef = useRef(null);
+  const chapterRef = useRef(-1);
+  const timerRef = useRef(null);
+  const outgoingTimerRef = useRef(null);
+  const [chapter, setChapter] = useState(-1);
+  const [outgoing, setOutgoing] = useState(null);
+  const [heroIn, setHeroIn] = useState(false);
+  const [years, setYears] = useState(0);
+  const [continents, setContinents] = useState(0);
+  const [support, setSupport] = useState(0);
+  const [planPhotoLoaded, setPlanPhotoLoaded] = useState(false);
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentBgIndex((prev) => (prev + 1) % backgroundImages.length);
-    }, 5500);
-    return () => clearInterval(timer);
-  }, [backgroundImages.length]);
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let mounted = true;
+    let countFrame = 0;
+    let readyFrameA = 0;
+    let readyFrameB = 0;
+    let countStartTimer = null;
+    const startCountUp = () => {
+      const start = performance.now();
+      const update = (now) => {
+        if (!mounted) return;
+        const p = Math.min((now - start) / 1400, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        setYears(Math.round(15 * eased));
+        setContinents(Math.round(3 * eased));
+        setSupport(Math.round(24 * eased));
+        if (p < 1) countFrame = requestAnimationFrame(update);
+      };
+      countFrame = requestAnimationFrame(update);
+    };
 
-  return (
-    <section
-      id="hero"
-      className="relative bg-[#0F1A2E] text-white overflow-hidden border-b border-[#243552] box-border w-full flex flex-col justify-between h-[calc(100vh-80px)] min-h-[calc(100vh-80px)]"
-      style={{ boxSizing: 'border-box' }}
-    >
-      {/* Background Slideshow */}
-      <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-0">
-        {backgroundImages.map((bg, idx) => (
-          <div
-            key={bg.id}
-            className={`absolute inset-0 w-full h-full bg-cover bg-center transition-opacity duration-1000 ease-in-out ${
-              idx === currentBgIndex ? 'opacity-100' : 'opacity-0'
-            }`}
-            style={{ backgroundImage: `url(${bg.src})`, backgroundPosition: 'center center' }}
-            aria-hidden="true"
-          />
-        ))}
-        <div className="absolute inset-0 bg-[#0F1A2E]/80 backdrop-blur-[0.5px]" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0F1A2E] via-transparent to-[#0F1A2E]/50" />
-      </div>
+    document.body.classList.remove('ready', 'hero-in');
+    if (!ready) return undefined;
 
-      {/* Ambient glowing accents */}
-      <div className="absolute -top-24 -left-24 w-96 h-96 bg-[#00B89F]/10 rounded-full blur-3xl pointer-events-none z-[1]" />
-      <div className="absolute top-1/2 -right-24 w-96 h-96 bg-[#00B89F]/5 rounded-full blur-3xl pointer-events-none z-[1]" />
+    if (reduced.matches) {
+      setHeroIn(true);
+      document.body.classList.add('ready', 'hero-in');
+      rootRef.current.classList.add('ready', 'hero-in');
+      chapterRef.current = 0;
+      setChapter(0);
+      setYears(15);
+      setContinents(3);
+      setSupport(24);
+    } else {
+      // The splash signals readiness only after its fade has finished. Activate
+      // the first topic now so its normal enter transition is guaranteed to run.
+      readyFrameA = requestAnimationFrame(() => {
+        readyFrameB = requestAnimationFrame(() => document.body.classList.add('ready'));
+      });
+      rootRef.current.classList.add('ready', 'hero-in');
+      document.body.classList.add('hero-in');
+      setHeroIn(true);
+      selectChapter(0, true);
+      countStartTimer = setTimeout(startCountUp, 800);
+    }
 
-      {/* Main content — centered max-width container */}
-      <div className="w-full max-w-[1440px] mx-auto px-8 lg:px-14 xl:px-16 relative z-10 flex-1 flex items-center pt-2 sm:pt-4 md:pt-5 pb-6 sm:pb-8 md:pb-10 box-border">
-        <div className="w-full grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(360px,480px)] gap-10 lg:gap-16 xl:gap-20 items-center">
+    function scheduleNext(delay) {
+      clearTimeout(timerRef.current);
+      timerRef.current = setTimeout(() => {
+        if (mounted && !reduced.matches) selectChapter((chapterRef.current + 1) % CHAPTERS.length, true);
+      }, delay);
+    }
+    function selectChapter(next, restart = true) {
+      if (next === chapterRef.current) {
+        if (restart && document.body.classList.contains('hero-in') && !reduced.matches) {
+          scheduleNext(CHAPTER_MS);
+        }
+        return;
+      }
+      if (chapterRef.current >= 0) {
+        clearTimeout(outgoingTimerRef.current);
+        setOutgoing(chapterRef.current);
+        outgoingTimerRef.current = setTimeout(() => setOutgoing(null), 520);
+      }
+      chapterRef.current = next;
+      if (next === 2) setPlanPhotoLoaded(true);
+      setChapter(next);
+      if (restart && document.body.classList.contains('hero-in') && !reduced.matches) {
+        scheduleNext(CHAPTER_MS);
+      }
+    }
+    const onMotionChange = () => {
+      if (reduced.matches) {
+        clearTimeout(timerRef.current);
+        clearTimeout(countStartTimer);
+        cancelAnimationFrame(countFrame);
+        document.body.classList.add('ready', 'hero-in');
+        rootRef.current.classList.add('ready', 'hero-in');
+        setHeroIn(true);
+        chapterRef.current = 0;
+        setChapter(0);
+        setYears(15);
+        setContinents(3);
+        setSupport(24);
+      } else if (document.body.classList.contains('hero-in')) {
+        scheduleNext(CHAPTER_MS);
+      }
+    };
+    reduced.addEventListener?.('change', onMotionChange);
+    return () => {
+      mounted = false;
+      clearTimeout(timerRef.current);
+      clearTimeout(outgoingTimerRef.current);
+      clearTimeout(countStartTimer);
+      cancelAnimationFrame(countFrame);
+      cancelAnimationFrame(readyFrameA);
+      cancelAnimationFrame(readyFrameB);
+      reduced.removeEventListener?.('change', onMotionChange);
+      document.body.classList.remove('ready', 'hero-in');
+      rootRef.current?.classList.remove('ready', 'hero-in');
+    };
+  }, [ready]);
 
-          {/* Left Column */}
-          <div className="space-y-3 sm:space-y-4">
-
-            {/* Eyebrow label + underline */}
-            <div className="space-y-1">
-              <div className="text-[12.5px] sm:text-[13px] font-bold tracking-[0.2em] text-[#00B89F] uppercase">
-                INTELLIGENT FINANCIAL SOLUTIONS
-              </div>
-              <div className="flex items-center gap-0" aria-hidden="true">
-                <div
-                  className="h-[2px] rounded-full"
-                  style={{
-                    width: 'clamp(140px, 18vw, 220px)',
-                    background: 'linear-gradient(90deg, #00B89F 0%, #00D9D0 85%, transparent 100%)',
-                    boxShadow: '0 0 6px rgba(0,217,208,0.55)',
-                  }}
-                />
-                <div
-                  className="rounded-full flex-shrink-0"
-                  style={{
-                    width: '7px',
-                    height: '7px',
-                    marginLeft: '2px',
-                    background: '#00D9D0',
-                    boxShadow: '0 0 8px rgba(0,217,208,0.9), 0 0 3px rgba(0,217,208,1)',
-                  }}
-                />
-              </div>
-            </div>
-
-            {/* Main Heading */}
-            <h1 className="text-[40px] sm:text-[53px] lg:text-[60px] xl:text-[64px] font-extrabold leading-[1.08] tracking-tight">
-              <span className="text-white block">Powering Smarter</span>
-              <span className="block">
-                <span className="text-[#00D9D0]">Financial </span>
-                <span className="text-[#FF6B35]">Decisions</span>
-              </span>
-            </h1>
-
-            {/* Description */}
-            <p className="text-[15.5px] sm:text-[16.5px] lg:text-[17.5px] text-[#AAB6C8] leading-relaxed max-w-2xl font-normal">
-              Syfinor delivers cutting-edge banking technology and consulting services — empowering institutions to navigate complexity with confidence, speed, and precision.
-            </p>
-
-            {/* Oracle Partner */}
-            <div className="pt-2 sm:pt-3">
-              <div className="flex flex-wrap items-center gap-3.5 sm:gap-4.5">
-                <div className="flex items-center gap-3 sm:gap-3.5 flex-shrink-0">
-                  <img
-                    src="/oracle-logo.svg"
-                    alt="Oracle"
-                    className="h-4.5 sm:h-5 w-auto object-contain flex-shrink-0"
-                  />
-                  <div className="w-[1px] h-4.5 sm:h-5 bg-[#3B667A] flex-shrink-0" />
-                  <span className="text-[14.5px] sm:text-[15.5px] font-bold text-white tracking-normal flex-shrink-0">
-                    Partner
-                  </span>
-                </div>
-                <div className="text-[12px] sm:text-[13px] text-[#AAB6C8] leading-[1.35] font-normal">
-                  <div>Delivering technology solutions</div>
-                  <div>powered by Oracle FLEXCUBE</div>
-                </div>
-              </div>
-            </div>
-
-          </div>
-
-          {/* Right Column — Statistics Card */}
-          <div className="flex justify-center md:justify-end">
-            <div className="relative flex items-center justify-center w-full max-w-[340px] sm:max-w-[350px]">
-
-              {/* Orbit decoration */}
-              <div
-                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[490px] h-[490px] sm:w-[550px] sm:h-[550px] pointer-events-none select-none z-0 overflow-visible flex items-center justify-center"
-                aria-hidden="true"
-              >
-                <div className="absolute w-64 h-64 rounded-full bg-[#00D9D0]/8 blur-3xl pointer-events-none" />
-                <div className="absolute w-40 h-40 rounded-full bg-[#FF6B35]/5 blur-2xl pointer-events-none" />
-                <svg viewBox="0 0 600 600" className="w-full h-full overflow-visible" xmlns="http://www.w3.org/2000/svg">
-                  <defs>
-                    <filter id="node-cyan-glow" x="-50%" y="-50%" width="200%" height="200%">
-                      <feGaussianBlur stdDeviation="3" result="blur" />
-                      <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-                    </filter>
-                    <filter id="node-orange-glow" x="-50%" y="-50%" width="200%" height="200%">
-                      <feGaussianBlur stdDeviation="2.5" result="blur" />
-                      <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-                    </filter>
-                  </defs>
-                  <g className="animate-orbit-slow">
-                    <circle cx="300" cy="300" r="255" fill="none" stroke="#00D9D0" strokeWidth="1" strokeOpacity="0.2" strokeDasharray="6 8" />
-                    <circle cx="300" cy="300" r="255" fill="none" stroke="#00D9D0" strokeWidth="1.8" strokeOpacity="0.45" strokeDasharray="75 450" />
-                    <circle cx="300" cy="300" r="255" fill="none" stroke="#FF6B35" strokeWidth="2" strokeOpacity="0.65" strokeDasharray="32 550" strokeDashoffset="180" />
-                    <circle cx="555" cy="300" r="7" fill="#00D9D0" fillOpacity="0.2" />
-                    <circle cx="555" cy="300" r="3.5" fill="#00D9D0" filter="url(#node-cyan-glow)" />
-                    <circle cx="120" cy="120" r="2.5" fill="#00D9D0" fillOpacity="0.75" />
-                    <circle cx="300" cy="45" r="6" fill="#FF6B35" fillOpacity="0.25" />
-                    <circle cx="300" cy="45" r="3" fill="#FF6B35" filter="url(#node-orange-glow)" />
-                    <circle cx="480" cy="480" r="2.5" fill="#00D9D0" fillOpacity="0.6" />
-                  </g>
-                  <g className="animate-orbit-reverse">
-                    <ellipse cx="300" cy="300" rx="215" ry="190" fill="none" stroke="#00D9D0" strokeWidth="1.2" strokeOpacity="0.22" strokeDasharray="140 24 36 24" />
-                    <ellipse cx="300" cy="300" rx="215" ry="190" fill="none" stroke="#FF6B35" strokeWidth="1.6" strokeOpacity="0.55" strokeDasharray="28 480" strokeDashoffset="80" />
-                    <circle cx="515" cy="300" r="3.5" fill="#00D9D0" filter="url(#node-cyan-glow)" />
-                    <circle cx="515" cy="300" r="6.5" fill="#00D9D0" fillOpacity="0.2" />
-                    <circle cx="85" cy="300" r="2.5" fill="#00D9D0" fillOpacity="0.65" />
-                    <circle cx="300" cy="110" r="3" fill="#FF6B35" filter="url(#node-orange-glow)" />
-                    <circle cx="300" cy="110" r="6" fill="#FF6B35" fillOpacity="0.2" />
-                    <circle cx="148" cy="434" r="2.5" fill="#00D9D0" fillOpacity="0.8" />
-                  </g>
-                  <g className="animate-orbit-medium">
-                    <circle cx="300" cy="300" r="165" fill="none" stroke="#00D9D0" strokeWidth="0.9" strokeOpacity="0.18" strokeDasharray="5 7" />
-                    <circle cx="300" cy="300" r="165" fill="none" stroke="#00D9D0" strokeWidth="1.6" strokeOpacity="0.5" strokeDasharray="50 320" strokeDashoffset="40" />
-                    <circle cx="300" cy="135" r="3" fill="#00D9D0" filter="url(#node-cyan-glow)" />
-                    <circle cx="465" cy="300" r="2.5" fill="#FF6B35" filter="url(#node-orange-glow)" />
-                    <circle cx="183" cy="417" r="2" fill="#00D9D0" fillOpacity="0.6" />
-                  </g>
-                  <g stroke="#00D9D0" strokeWidth="0.75" strokeOpacity="0.16" strokeDasharray="3 4">
-                    <line x1="300" y1="45" x2="300" y2="110" />
-                    <line x1="465" y1="300" x2="515" y2="300" />
-                    <line x1="148" y1="434" x2="183" y2="417" />
-                  </g>
-                </svg>
-              </div>
-
-              {/* Stats Card */}
-              <div className="relative z-10 bg-[#EAF6FF] rounded-2xl p-5 sm:p-6 border border-[#C5E5F6] shadow-[0_12px_36px_rgba(0,0,0,0.28)] text-[#1A2742] w-full">
-                <div className="space-y-4.5 sm:space-y-5">
-
-                  {/* Stat 1 */}
-                  <div className="flex items-start gap-3.5 sm:gap-4">
-                    <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white border border-[#BCE1F5] flex items-center justify-center flex-shrink-0 text-[#00B89F] shadow-2xs">
-                      <Calendar className="w-4.5 h-4.5 sm:w-5 sm:h-5" />
-                    </div>
-                    <div>
-                      <div className="text-3xl sm:text-4xl font-extrabold text-[#1A2742] tracking-tight leading-none">15+</div>
-                      <div className="text-[13px] sm:text-[14px] font-medium text-[#4A5568] mt-1.5 leading-snug">Years of Banking Tech Experience</div>
-                    </div>
-                  </div>
-
-                  <div className="border-t border-[#D5ECF8]" />
-
-                  {/* Stat 2 */}
-                  <div className="flex items-start gap-3.5 sm:gap-4">
-                    <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white border border-[#BCE1F5] flex items-center justify-center flex-shrink-0 text-[#00B89F] shadow-2xs">
-                      <Globe className="w-4.5 h-4.5 sm:w-5 sm:h-5" />
-                    </div>
-                    <div>
-                      <div className="text-3xl sm:text-4xl font-extrabold text-[#1A2742] tracking-tight leading-none">3+</div>
-                      <div className="text-[13px] sm:text-[14px] font-medium text-[#4A5568] mt-1.5 leading-snug">Continents Served</div>
-                    </div>
-                  </div>
-
-                  <div className="border-t border-[#D5ECF8]" />
-
-                  {/* Stat 3 */}
-                  <div className="flex items-start gap-3.5 sm:gap-4">
-                    <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white border border-[#BCE1F5] flex items-center justify-center flex-shrink-0 text-[#FF6B35] shadow-2xs">
-                      <Headphones className="w-4.5 h-4.5 sm:w-5 sm:h-5" />
-                    </div>
-                    <div>
-                      <div className="text-3xl sm:text-4xl font-extrabold text-[#1A2742] tracking-tight leading-none">24/7</div>
-                      <div className="text-[13px] sm:text-[14px] font-medium text-[#4A5568] mt-1.5 leading-snug">Operational Support Coverage</div>
-                    </div>
-                  </div>
-
-                </div>
-              </div>
-
-            </div>
-          </div>
-
+  return <section ref={rootRef} id="hero" className="hero-section hero-reference" aria-label="Syfinor banking solutions">
+    <div className="hero-photos" aria-hidden="true">{PHOTOS.map((photo, i) => <div key={photo} data-photo={photo} className={`hero-photo${chapter === i ? ' active' : ''}${photo === 'comply' && planPhotoLoaded ? ' plan-photo-loaded' : ''}`} />)}</div>
+    <div className="hero-main">
+      <div className="hero-content">
+        <div className="hero-chip hero-intro-item"><b>ORACLE</b><span><strong>Partner</strong> · FLEXCUBE implementation specialists</span></div>
+        <div className="hero-eyebrow hero-intro-item"><i/><span>Intelligent <em>Financial Solutions</em></span></div>
+        <div className="hero-copy chaps" id={chapter >= 0 ? `hero-chapter-${chapter}` : 'hero-chapter'}>
+          {CHAPTERS.map((_, index) => {
+            const className = index === chapter
+              ? (heroIn ? 'is-entering' : 'is-intro-hidden')
+              : index === outgoing ? 'is-out' : 'is-intro-hidden';
+            return <ChapterCopy key={index} chapter={index} className={`chap ${className}`} />;
+          })}
+        </div>
+        <div className="hero-facts hero-intro-item">
+          <Stat icon={CalendarDays} value={`${years}+`} number="15" suffix="+" label="Years of Banking Tech Experience" />
+          <Stat icon={Globe2} value={`${continents}+`} number="3" suffix="+" label="Continents Served" />
+          <Stat icon={Headphones} value={support === 24 ? '24/7' : `${support}/7`} number="24" suffix="/7" label="Operational Support Coverage" orange />
         </div>
       </div>
-
-      {/* Capability Marquee — full hero width, centered with own max-width */}
-      <div className="w-full flex-shrink-0 mb-6">
-        <div style={{ width: '94%', maxWidth: '1600px', margin: '0 auto' }}>
-          <CapabilityMarquee />
-        </div>
+      <div className="hero-ticker-wrap">
+        <div className="hero-ticker hero-intro-item"><CapabilityMarquee /></div>
       </div>
-
-    </section>
-  );
+    </div>
+  </section>;
 }
