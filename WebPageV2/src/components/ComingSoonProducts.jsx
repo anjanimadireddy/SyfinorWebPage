@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { Cpu, ArrowRight, Landmark, Bug, Sparkles } from 'lucide-react';
+import { Cpu, ArrowRight, Landmark, Sparkles } from 'lucide-react';
 
 // "More Products Coming Soon" card. Clicking IN DEVELOPMENT (or the arrow) reveals the products in the pipeline.
 const pipeline = [
@@ -10,14 +10,6 @@ const pipeline = [
     description:
       'A modern, microservices-based core banking platform with built-in maker-checker controls, multi-entity operations and configurable, metadata-driven screens — featuring SyFi, an embedded AI assistant for bank users.',
     tags: ['Core Banking', 'AI Assistant'],
-  },
-  {
-    name: 'SyBugs',
-    tagline: 'Client Support & Issue Tracking',
-    icon: Bug,
-    description:
-      'A secure project and issue-tracking portal where clients and Syfinor teams log, triage and follow production issues, change requests and deliverables — with role-based client access and shared dashboards.',
-    tags: ['Support Portal', 'Issue Tracking'],
   },
 ];
 
@@ -157,7 +149,7 @@ export default function ComingSoonProducts() {
         inert=""
       >
         <div className="products-development-inner">
-          <div className="grid grid-cols-1 min-[900px]:grid-cols-2 gap-5 pt-6 border-t border-[#C9E6F5]">
+          <div className="grid grid-cols-1 gap-5 pt-6 border-t border-[#C9E6F5]">
             {pipeline.map(({ name, tagline, icon: Icon, description, tags }) => (
               <div key={name} className="product-pipeline-card bg-white/85 border border-[#C9E6F5] rounded-2xl p-5 sm:p-6 flex gap-4 hover:border-[#FF6B35]/60 transition-colors duration-300">
                 <div className="w-11 h-11 flex-shrink-0 rounded-xl bg-[#16233A] border border-[#00D9D0]/50 flex items-center justify-center text-[#00D9D0]">

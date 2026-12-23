@@ -32,8 +32,8 @@ export default function TermsOfUse() {
       <Section n={3} title="Intellectual property">
         <p>
           The website design, text, graphics, illustrations and the Syfinor name and logo are owned by or licensed to
-          Syfinor and are protected by intellectual property laws. Product names including SyWatch, SyNotify, SyFiS and
-          SyBugs are names of Syfinor products. You may view and print pages for your own internal business reference, but
+          Syfinor and are protected by intellectual property laws. Product names including SyWatch, SyNotify, SyBus, TCIBAdapter and
+          SyFiS are names of Syfinor products. You may view and print pages for your own internal business reference, but
           you may not copy, modify, republish or use our content or branding for any other purpose without our prior
           written permission.
         </p>
